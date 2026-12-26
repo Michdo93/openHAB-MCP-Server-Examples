@@ -1,4 +1,5 @@
 openhab-mcp-suite>=1.0
+httpx
 pytest
 pytest-asyncio
 # nur für Kapitel 18:

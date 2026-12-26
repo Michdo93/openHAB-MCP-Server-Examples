@@ -27,6 +27,16 @@ cp openhab.env.example openhab.env      # Adresse und Token eintragen
 source openhab.env
 ```
 
+Unter Windows (PowerShell) stattdessen:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+$env:OPENHAB_URL = "http://openhab:8080"
+$env:OPENHAB_TOKEN = "oh.buch.xxxxxxxx"
+```
+
 Den Inhalt von `openhab-conf` in den Konfigurationsordner der Testinstanz kopieren (Paketinstallation: `/etc/openhab`). In den Einstellungen *In Memory* als Standard-Persistence wählen. Danach das Übungshaus mit Werten und einem künstlichen Verlauf von 28 Tagen füllen:
 
 ```bash
