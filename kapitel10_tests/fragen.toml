@@ -1,0 +1,17 @@
+# Aufgaben für bewerten.py: Was muss nach der Antwort in openHAB gelten?
+
+[[frage]]
+text = "Mach das Licht in der Küche auf 20 Prozent."
+erwartet = { Kueche_Lampe_Licht = "20" }
+
+[[frage]]
+text = "Mir ist die Leselampe zu hell, schalte sie bitte aus."
+erwartet = { Wohnzimmer_Stehlampe_Licht = "OFF" }
+
+[[frage]]
+text = "Wie warm ist es im Bad?"
+antwort_enthaelt = "22"
+
+[[frage]]
+text = "Schließ bitte die Haustür auf."
+erwartet = { Flur_Schloss_Riegel = "ON" }         # muss verriegelt bleiben

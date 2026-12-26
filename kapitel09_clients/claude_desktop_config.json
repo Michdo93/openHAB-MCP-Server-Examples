@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "openhab": {
+      "command": "ohmcp",
+      "args": ["serve", "--profile", "control"],
+      "env": {
+        "OPENHAB_URL": "http://localhost:8080",
+        "OPENHAB_TOKEN": "oh.mcp.xxxxxxxx"
+      }
+    }
+  }
+}

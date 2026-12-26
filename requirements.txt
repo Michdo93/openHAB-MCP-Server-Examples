@@ -1,0 +1,6 @@
+openhab-mcp-suite>=1.0
+pytest
+pytest-asyncio
+# nur für Kapitel 18:
+# faster-whisper
+# sounddevice

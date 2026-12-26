@@ -1,0 +1,3 @@
+Items {
+    gSpeichern* : strategy = everyChange, forecast
+}

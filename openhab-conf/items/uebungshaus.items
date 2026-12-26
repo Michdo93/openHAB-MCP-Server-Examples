@@ -1,0 +1,67 @@
+// Übungshaus zum Buch "openHAB & MCP-Server": nur virtuelle Items, kein Gerät wird geschaltet.
+// Aufbau nach dem semantischen Modell: Ort > Gerät > Punkt
+
+Group gHaus          "Haus"                    ["House"]
+Group gEG            "Erdgeschoss"    (gHaus)  ["GroundFloor"]
+Group gOG            "Obergeschoss"   (gHaus)  ["FirstFloor"]
+Group gGarten        "Garten"         (gHaus)  ["Garden"]
+Group Wohnzimmer     "Wohnzimmer"     (gEG)    ["LivingRoom"]
+Group Kueche         "Küche"          (gEG)    ["Kitchen"]
+Group Flur           "Flur"           (gEG)    ["Corridor"]
+Group Garage         "Garage"         (gEG)    ["Garage"]
+Group Bad            "Bad"            (gOG)    ["Bathroom"]
+Group Schlafzimmer   "Schlafzimmer"   (gOG)    ["Bedroom"]
+
+// Gruppen quer zum Modell
+Group:Switch:OR(ON,OFF)        gLichter  "Alle Lichter"
+Group:Contact:OR(OPEN,CLOSED)  gFenster  "Alle Fenster"
+Group                          gSpeichern
+
+// Wohnzimmer
+Group              Wohnzimmer_Decke        "Deckenlampe"          (Wohnzimmer)       ["Pendant"]
+Dimmer             Wohnzimmer_Decke_Licht  "Licht [%d %%]"        (Wohnzimmer_Decke, gLichter) ["Control", "Light"]
+Group              Wohnzimmer_Stehlampe    "Stehlampe"            (Wohnzimmer)       ["Lightbulb"]
+Switch             Wohnzimmer_Stehlampe_Licht "Licht"             (Wohnzimmer_Stehlampe, gLichter, gSpeichern) ["Switch", "Light"] {synonyms="Funzel, Leselicht"}
+Group              Wohnzimmer_Rollo        "Rollladen"            (Wohnzimmer)       ["Blinds"]
+Rollershutter      Wohnzimmer_Rollo_Position "Position [%d %%]"   (Wohnzimmer_Rollo) ["Control", "OpenLevel"]
+Group              Wohnzimmer_Fenster      "Fenster"              (Wohnzimmer)       ["Window"]
+Contact            Wohnzimmer_Fenster_Kontakt "Kontakt [%s]"      (Wohnzimmer_Fenster, gFenster) ["Status", "OpenState"]
+Number:Dimensionless Wohnzimmer_Fenster_Batterie "Batterie [%d %%]" (Wohnzimmer_Fenster, gSpeichern) ["Measurement", "Energy"] {unit="%"}
+Number:Temperature Wohnzimmer_Temperatur   "Temperatur [%.1f %unit%]" (Wohnzimmer, gSpeichern) ["Measurement", "Temperature"] {unit="°C"}
+Group              Wohnzimmer_Heizung      "Heizung"              (Wohnzimmer)       ["RadiatorControl"]
+Number:Temperature Wohnzimmer_Heizung_Soll "Solltemperatur [%.1f %unit%]" (Wohnzimmer_Heizung) ["Setpoint", "Temperature"] {unit="°C", stateDescription=" "[min=5, max=28, step=0.5]}
+
+// Küche
+Group              Kueche_Lampe            "Deckenlampe"          (Kueche)           ["Pendant"]
+Dimmer             Kueche_Lampe_Licht      "Licht [%d %%]"        (Kueche_Lampe, gLichter) ["Control", "Light"]
+Number:Temperature Kueche_Temperatur       "Temperatur [%.1f %unit%]" (Kueche, gSpeichern) ["Measurement", "Temperature"] {unit="°C"}
+
+// Flur
+Group              Flur_Lampe              "Deckenlampe"          (Flur)             ["Pendant"]
+Switch             Flur_Lampe_Licht        "Licht"                (Flur_Lampe, gLichter) ["Switch", "Light"]
+Group              Flur_Melder             "Bewegungsmelder"      (Flur)             ["MotionDetector"]
+Switch             Flur_Melder_Bewegung    "Bewegung"             (Flur_Melder)      ["Status", "Presence"]
+Number:Dimensionless Flur_Melder_Batterie  "Batterie [%d %%]"     (Flur_Melder, gSpeichern) ["Measurement", "Energy"] {unit="%"}
+Group              Flur_Haustuer           "Haustür"              (Flur)             ["FrontDoor"]
+Contact            Flur_Haustuer_Kontakt   "Kontakt [%s]"         (Flur_Haustuer, gFenster) ["Status", "OpenState"]
+Group              Flur_Schloss            "Türschloss"           (Flur)             ["Lock"]
+Switch             Flur_Schloss_Riegel     "Riegel"               (Flur_Schloss)     ["Control"]
+
+// Garage
+Group              Garage_Tor              "Garagentor"           (Garage)           ["GarageDoor"]
+Rollershutter      Garage_Tor_Antrieb      "Antrieb [%d %%]"      (Garage_Tor)       ["Control", "OpenLevel"]
+
+// Bad
+Group              Bad_Luefter             "Lüfter"               (Bad)              ["Fan"]
+Switch             Bad_Luefter_Schalter    "Lüfter"               (Bad_Luefter)      ["Switch"]
+Number:Dimensionless Bad_Feuchte           "Luftfeuchte [%d %%]"  (Bad, gSpeichern)  ["Measurement", "Humidity"] {unit="%"}
+Number:Temperature Bad_Temperatur          "Temperatur [%.1f %unit%]" (Bad, gSpeichern) ["Measurement", "Temperature"] {unit="°C"}
+
+// Schlafzimmer
+Group              Schlafzimmer_Thermostat "Thermostat"           (Schlafzimmer)     ["Thermostat"]
+Number:Temperature Schlafzimmer_Temperatur "Temperatur [%.1f %unit%]" (Schlafzimmer_Thermostat, gSpeichern) ["Measurement", "Temperature"] {unit="°C"}
+Switch             Schlafzimmer_Batterie_Leer "Batterie schwach"  (Schlafzimmer_Thermostat) ["Alarm", "LowBattery"]
+
+// Energie
+Number             Strompreis              "Strompreis [%.3f €/kWh]" (gSpeichern)
+String             Wetter_Meldung          "Wettermeldung [%s]"

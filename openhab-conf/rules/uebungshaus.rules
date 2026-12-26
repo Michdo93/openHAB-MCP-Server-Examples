@@ -1,0 +1,10 @@
+rule "Lüfter bei feuchter Luft"
+when
+    Item Bad_Feuchte changed
+then
+    if (Bad_Feuchte.state > 70|"%") {
+        Bad_Luefter_Schalter.sendCommand(ON)
+    } else if (Bad_Feuchte.state < 60|"%") {
+        Bad_Luefter_Schalter.sendCommand(OFF)
+    }
+end
